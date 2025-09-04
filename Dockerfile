@@ -5,6 +5,6 @@ COPY ./src /usr/src/helloworld
 
 WORKDIR /usr/src/helloworld
 
-RUN javac HelloWorld.java
+RUN javac TodoLists.java
 
-CMD ["java", "HelloWorld"]
+CMD ["java", "TodoLists"]

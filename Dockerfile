@@ -1,10 +1,17 @@
-FROM openjdk:8u121-jdk-alpine
+FROM maven:3.9-eclipse-temurin-8 AS build
 
-# Not sure whether COPY first or WORKDIR first
-COPY ./src /usr/src/helloworld
+COPY . /app
 
-WORKDIR /usr/src/helloworld
+WORKDIR /app
 
-RUN javac TodoLists.java
+RUN mvn clean package
 
-CMD ["java", "TodoLists"]
+# Second stage: minimal runtime image
+
+FROM eclipse-temurin:8-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/HelloJWorld-1.0-SNAPSHOT.jar app.jar
+
+ENTRYPOINT ["java", "-cp", "app.jar", "App"]

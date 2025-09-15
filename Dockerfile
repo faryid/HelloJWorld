@@ -1,9 +1,6 @@
 FROM maven:3.9-eclipse-temurin-8 AS build
-
-COPY . /app
-
 WORKDIR /app
-
+COPY . .
 RUN mvn clean package
 
 # Second stage: minimal runtime image
